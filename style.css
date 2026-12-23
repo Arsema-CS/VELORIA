@@ -1,0 +1,101 @@
+:root{
+    --primary-color:#d8a7b1;
+    --secondary-color:#f8eeee;
+    --text-color:#333333;
+    --white-color:#ffffff;
+}
+body{
+    font-family:Arial,Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    color:var(--text-color);
+    background-color: var(--white-color);
+    margin: 0;
+}
+header{
+    background-color: var(--secondary-color);
+    text-align: center;
+    padding:2rem;
+}
+header h1{
+    color: var(--text-color);
+    font-size: 2rem;
+}
+nav{
+    background-color: var(--primary-color);
+    display:flex;
+    justify-content: center;
+    gap:2rem;
+    padding: 1rem;
+    position: sticky;
+    top:0;
+}
+nav a{
+    color:var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover{{
+    color:var(--white-color);
+}
+nav a:focus{
+    outline:2px solid var(--white-color);
+}
+main{
+    max-width: 1000px;
+    marign: 2rem auto;
+    padding:1.5rem;
+}
+main h2{
+    color: var(--text-color);
+    marign-bottom: 1rem;
+}
+main p{
+    line-height:1.6;
+}
+img{
+    max-width:100%;
+    height:auto;
+}
+main img{
+    border-radius:10px;
+    box-shadow:2px 2px 8px #cccccc;
+}
+.perfume-container{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:1.5rem;
+}
+.perfume-card{
+    background-color: var(--secondary-color);
+    padding: 1rem;
+    border-radius:10px;
+    text-allign: center;
+}
+@media(max-width:768px){
+    .perfume-container{
+        grid-template-columns: 1fr;
+    }
+    nav{
+        flex-wrap: wrap;
+        gap:1rem;
+    }
+}
+.perfume-card{
+    transition: transform 0.3s ease;
+}
+.perfume-card:hover{
+    transform:scale(1.03);
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+th,td{
+    border:1px solid var(--primary-color);
+    padding:0.8rem;
+    text-align: left;
+}
+th{
+    background-color: var(--secondary-color);
+}
