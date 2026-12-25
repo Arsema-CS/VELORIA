@@ -8,8 +8,9 @@ body{
     font-family:Arial,Helvetica, sans-serif;
     font-size: 1rem;
     color:var(--text-color);
-    background-color: var(--white-color);
+    background-color: var(--secondary-color);
     margin: 0;
+    overflow-x: hidden;
 }
 header{
     background-color: var(--secondary-color);
@@ -24,12 +25,13 @@ header h1{
 nav{
     background-color: var(--primary-color);
     display:flex;
-    justify-content: center;
+    justify-content: flex-end;
     gap:2rem;
     padding: 1rem;
     position: sticky;
     top:0;
     flex-wrap: wrap;
+    z-index: 10;
 }
 nav a{
     color:var(--text-color);
@@ -66,7 +68,7 @@ main img{
 .perfume-container{
     display:grid;
     grid-template-columns:1fr;
-    gap:1.5rem;
+    gap:1rem;
 }
 @media(min-width:768px){
     .perfume-container{
@@ -74,13 +76,14 @@ main img{
     }
 }
 .perfume-card{
-    background-color: var(--secondary-color);
+    background-color: var(--white-color);
     padding: 1rem;
-    border-radius:10px;
+    border-radius:0;
     text-align: center;
-}
-.perfume-card{
     transition: transform 0.3s ease;
+}
+.perfume-card:nth-child(even){
+    background-color: var(--secondary-color);
 }
 .perfume-card:hover{
     transform:scale(1.03);
@@ -94,9 +97,16 @@ th,td{
     border:1px solid var(--primary-color);
     padding:0.8rem;
     text-align: left;
+    font-size: 1rem;
+}
+tr:nth-child(odd){
+    background-color: var(--secondary-color);
+}
+tr:nth-child(even){
+    background-color: var(--white-color);
 }
 th{
-    background-color: var(--secondary-color);
+    background-color: var(--primary-color);
     color: var(--text-color);
     font-weight: bold;
 }
@@ -105,14 +115,14 @@ form{
     margin: 2rem auto;
     padding:1.5rem;
     border:1px solid #d8a7b1;
+    background-color: var(--secondary-color);
 }
 input,select,textarea{
     padding:0.7rem;
     border:1px solid #d8a7b1;
     font-size: 1rem;
-}
-body{
-    overflow-x:hidden ;
+    width:100%;
+    box-sizing: border-box;
 }
 ul{
     list-style-type: disc;
@@ -124,4 +134,52 @@ figure{
 figure img{
     display: block;
     margin: 0 auto;
+}
+.top-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background-color: var(--primary-color);
+    padding:1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.top-row header{
+    background-color: transparent;
+    padding:0;
+}
+.top-row nav{
+    background-color: transparent;
+    position: static;
+    padding: 1rem 0;
+}
+.welcome-title {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    text-align: center;
+    padding: 1rem;
+    border-radius: 8px;
+}
+.home-image {
+    text-align: center;
+    margin: 2rem auto;
+}
+
+.home-image img {
+    display: block;
+    margin: 0 auto;
+}
+
+main h2,
+main h3{
+    color: var(--primary-color);
+}
+.why-title {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    text-align: center;
+    padding: 1rem;
+    border-radius: 8px;
 }
